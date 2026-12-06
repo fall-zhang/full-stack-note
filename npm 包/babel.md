@@ -1,4 +1,5 @@
-> Create by **fall** on07 Dec 2020<br/>
+> Create by **fall** on07 Dec 2020  
+>
 > Recently revised in 27 Apr 2023
 
 ## babel
@@ -47,14 +48,14 @@ npm babel study.js --watch --out-file study-compiled.js
 # 如果更改了配置，需要再次执行上面的文件，不然babel读取不到最新的命令
 ```
 
-### plugin & preset
+### plugin &amp; preset
 
 - `@babel/plugin*` 是单个 polyfill 的内容（语法）
 - `@babel/preset-env` 是将一堆 polyfill 集合到一个包内，就是 polyfill 后的环境
 
 这两个模块是 babel 配置的主要模块，一个提供单个语法，一个觉得你一个一个语法加太慢了，所以提供给你几个预设，让你选择
 
-**babel/plugin***
+**babel/plugin**\*
 
 配置文件中配置所需的插件，配置上之后才能使用，当然，使用前先 install 插件
 
@@ -138,7 +139,7 @@ not dead
 
 > `@babel/polyfill` 默认引入的是 `core-js2`。`core-js2` 在2018年后不维护了，所以**不推荐使用** `@babel/polyfill`。
 >
-> 所以 `core-js` 官方现在推荐我们使用 polyfill 的时候直接引入 core-js 和 `regenerator-runtime/runtime` 这两个包完全取代 `@babel/polyfil `来为了防止重大更改。
+> 所以 `core-js` 官方现在推荐我们使用 polyfill 的时候直接引入 core-js 和 `regenerator-runtime/runtime` 这两个包完全取代 `@babel/polyfil` 来为了防止重大更改。
 
 以下内容是对 @babel/polyfill 的介绍，可以跳过。
 
@@ -316,19 +317,23 @@ module.exports = {
 
 ### 版本更新
 
-| 版本 | 介绍                                                         |
-| ---- | ------------------------------------------------------------ |
-| 5    | 让你通过一次安装，尽可能的使用所有想要的东西。               |
-| 6    | 就把一些包和插件都拆了出来可以去独立安装，分为核心模块和插件模块 |
-| 7    | 使用专用的命名空间 @balbel                                   |
-|      |                                                              |
+
+| 版本  | 介绍                               |
+| --- | -------------------------------- |
+| 5   | 让你通过一次安装，尽可能的使用所有想要的东西。          |
+| 6   | 就把一些包和插件都拆了出来可以去独立安装，分为核心模块和插件模块 |
+| 7   | 使用专用的命名空间 @balbel                |
+|     |                                  |
+
 
 ## 参考文章
 
 由于最开始未收录参考文章，可能一部分文章没有列出来
 
-| 作者                         | 链接                                            |
-| ---------------------------- | ----------------------------------------------- |
-| 用 babel-plugin 实现按需加载 | https://zhuanlan.zhihu.com/p/210280253          |
-| 渴望成为大牛的男人           | https://www.cnblogs.com/bai1218/p/12153618.html |
+
+| 作者                    | 链接                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| 用 babel-plugin 实现按需加载 | [https://zhuanlan.zhihu.com/p/210280253](https://zhuanlan.zhihu.com/p/210280253)                   |
+| 渴望成为大牛的男人             | [https://www.cnblogs.com/bai1218/p/12153618.html](https://www.cnblogs.com/bai1218/p/12153618.html) |
+
 

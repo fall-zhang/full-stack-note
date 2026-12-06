@@ -43,7 +43,7 @@ LTS 版本：Long Term Support（[长期支持版本](https://nodejs.org/en/abou
 - 本地的安装包：使用 `npm install <package-name>` 安装，并且放置在 `node_modules` 文件夹中
 - 全局的安装包：`npm install <package-name> -g` 全局安装，并放在固定的位置。
 
-> **软件包通常都应该本地安装而非全局安装**，比如计算机中有数十个项目，就该有十个对应的软件包（node_modules），用来保证每个应用都可以运行不同的版本。如果全局安装，所有的项目都使用同一个版本，可能导致维护上的噩梦，破坏原来的依赖项和兼容性等。
+> **软件包通常都应该本地安装而非全局安装**，比如计算机中有数十个项目，就该有十个对应的软件包（node\_modules），用来保证每个应用都可以运行不同的版本。如果全局安装，所有的项目都使用同一个版本，可能导致维护上的噩梦，破坏原来的依赖项和兼容性等。
 >
 > 仅在需要**添加一些全局命令**的时候，再进行全局安装，比如 `yarn`、`pnpm`
 
@@ -135,7 +135,7 @@ npm install file:../path/to/your-package
 
 ### npx
 
-npx 可以自动寻找当前文件夹（node_modules）文件夹下的可执行插件，正确引用并且执行。并且如果当前文件夹下没有下载可执行插件，那就会在网络中寻找后，下载并且运行，在运行成功后删除，利用这一特性，可以实现避免全局模块的安装。
+npx 可以自动寻找当前文件夹（node\_modules）文件夹下的可执行插件，正确引用并且执行。并且如果当前文件夹下没有下载可执行插件，那就会在网络中寻找后，下载并且运行，在运行成功后删除，利用这一特性，可以实现避免全局模块的安装。
 
 > 命令的使用类似于原插件的执行方法，不过不需要 npm 进行安装：
 >
@@ -188,7 +188,7 @@ npx 可以指定直接执行 git 上面的代码，前提是远程代码必须�
 
 使用 `npx http-server` 在当前文件夹下开启 `live-server` 即开启本地环境
 
-> yarn & pnpm
+> yarn &amp; pnpm
 >
 > yarn 和 pnpm 都是为了解决 npm 上出现的一些固有的错误以及性能问题等而开发的。pnpm 的[官方文档](https://pnpm.io/zh/pnpm-cli)
 >
@@ -248,7 +248,7 @@ disco ld as -v
 
 `npm owner ls <package-name>` 所有者列表
 
-`npm owner add <user-name> <package-name> ` 添加所有者
+`npm owner add <user-name> <package-name>`  添加所有者
 
 `npm owner add <user-name> <package-name>` 删除所有者
 
@@ -321,7 +321,7 @@ corepack up
 
 nvm 是 node 版本控制工具
 
-> 注：windows 上运行的 nvm 和 linux & MacOS 上的 nvm 工具不是一个项目，它们是两个团队做出来的东西。
+> 注：windows 上运行的 nvm 和 linux &amp; MacOS 上的 nvm 工具不是一个项目，它们是两个团队做出来的东西。
 
 nvm（Linux、Unix、OS X）的安装：[https://github.com/creationix/nvm](https://github.com/creationix/nvm)
 

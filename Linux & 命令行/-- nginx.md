@@ -2,7 +2,9 @@
 sidebar_position: 9
 ---
 
-> Create by **fall** on 12 Apr 2023<br/>
+
+> Create by **fall** on 12 Apr 2023  
+>
 > Recently revised in 26 Dec 2024
 
 ## Nginx
@@ -19,7 +21,7 @@ sidebar_position: 9
 
 **Web 服务器**
 
-静态资源代理，高性能 WEB 服务器软件，[与 Apache 相比](###对比 Apache)，它支持更多的并发连接且占用服务器资源少
+静态资源代理，高性能 WEB 服务器软件，\[与 Apache 相比\](###对比 Apache)，它支持更多的并发连接且占用服务器资源少
 
 **反向代理或负载均衡**
 
@@ -158,35 +160,37 @@ http {
 
 这些内置变量可以在配置的上下文中进行使用
 
-| 内置变量                 | 变量功能                                              |
-| ------------------------ | ----------------------------------------------------- |
-| remote_addr、server_addr | 客户端、服务端 IP 地址                                |
-| remote_port、server_port | 客户端、服务端端口                                    |
-| server_protocol          | 服务端协议，协议版本                                  |
-| scheme                   | 协议名， http 或 https                                |
-| https                    | 否开启了 https ，是则返回 on ，否则返回空             |
-| connection               | TCP 连接的序号，递增                                  |
-| connection_request       | TCP 连接当前的请求数量                                |
-| request_length           | 全部请求的长度，包含请求行、请求头、请求体            |
-| request_method           | 请求方法                                              |
-| request_time             | 处理请求已消耗的时间                                  |
-| request_uri              | 请求的 URL，包含参数                                  |
-| uri                      | 请求的 URL，不包含参数                                |
-| args、query_string       | 全部参数字符串                                        |
-| arg_[name]               | 获取特定参数值                                        |
-| is_args                  | URL 中是否有查询字符串（Query String），有的话返回 ？ |
-| host                     | 请求信息中的 Host                                     |
-| http_cookie              | 获取用户 cookie                                       |
-| http_user_agent          | 用户浏览器（浏览器代理）                              |
-| document_root            | 由 URI 和 root/alias 规则生成的文件夹路径             |
+
+| 内置变量                      | 变量功能                                |
+| ------------------------- | ----------------------------------- |
+| remote\_addr、server\_addr | 客户端、服务端 IP 地址                       |
+| remote\_port、server\_port | 客户端、服务端端口                           |
+| server\_protocol          | 服务端协议，协议版本                          |
+| scheme                    | 协议名， http 或 https                   |
+| https                     | 否开启了 https ，是则返回 on ，否则返回空          |
+| connection                | TCP 连接的序号，递增                        |
+| connection\_request       | TCP 连接当前的请求数量                       |
+| request\_length           | 全部请求的长度，包含请求行、请求头、请求体               |
+| request\_method           | 请求方法                                |
+| request\_time             | 处理请求已消耗的时间                          |
+| request\_uri              | 请求的 URL，包含参数                        |
+| uri                       | 请求的 URL，不包含参数                       |
+| args、query\_string        | 全部参数字符串                             |
+| arg\_\[name\]             | 获取特定参数值                             |
+| is\_args                  | URL 中是否有查询字符串（Query String），有的话返回 ？ |
+| host                      | 请求信息中的 Host                         |
+| http\_cookie              | 获取用户 cookie                         |
+| http\_user\_agent         | 用户浏览器（浏览器代理）                        |
+| document\_root            | 由 URI 和 root/alias 规则生成的文件夹路径       |
+
 
 > 其他参数：
 >
-> request_filename  访问文件的完整路径
-> binary_remote_addr  二进制格式的客户端 IP 地址
-> http_referer  从哪个链接跳转的请求
-> http_via  每经过一层代理服务器，都会添加相应的信息
-> limit_rate  返回响应时的速度上限值
+> request\_filename  访问文件的完整路径
+> binary\_remote\_addr  二进制格式的客户端 IP 地址
+> http\_referer  从哪个链接跳转的请求
+> http\_via  每经过一层代理服务器，都会添加相应的信息
+> limit\_rate  返回响应时的速度上限值
 
 ### 相关命令
 
@@ -263,8 +267,8 @@ nginx.exe -c conf/nginx.conf
 
 nginx 的模块根据其功能基本上可以分为以下几种类型：
 
-- **event module**：搭建了独立于操作系统的事件处理机制的框架，及提供了各具体事件的处理。包括 ngx_events_module，  ngx_event_core_module 和 ngx_epoll_module 等。nginx 具体使用何种事件处理模块，这依赖于具体的操作系统和编译选项。
-- **phase handler**：此类型的模块也被直接称为handler模块。主要负责处理客户端请求并产生待响应内容，比如 ngx_http_static_module 模块，负责客户端的静态页面请求处理并将对应的磁盘文件准备为响应内容输出。
+- **event module**：搭建了独立于操作系统的事件处理机制的框架，及提供了各具体事件的处理。包括 ngx\_events\_module，  ngx\_event\_core\_module 和 ngx\_epoll\_module 等。nginx 具体使用何种事件处理模块，这依赖于具体的操作系统和编译选项。
+- **phase handler**：此类型的模块也被直接称为handler模块。主要负责处理客户端请求并产生待响应内容，比如 ngx\_http\_static\_module 模块，负责客户端的静态页面请求处理并将对应的磁盘文件准备为响应内容输出。
 - **output filter**：也称为filter模块，主要是负责对输出的内容进行处理，可以对输出进行修改。例如，可以实现对输出的所有 html 页面增加预定义的 footbar 一类的工作，或者对输出的图片的 URL 进行替换之类的工作。
 - **upstream**：upstream 模块实现反向代理的功能，将真正的请求转发到后端服务器上，并从后端服务器上读取响应，发回客户端。 upstream 模块是一种特殊的 handler，只不过响应内容不是真正由自己产生的，而是从后端服务器上读取的。
 - **load-balancer**：负载均衡模块，实现特定的算法，在众多的后端服务器中，选择一个服务器出来作为某个请求的转发服务器。
@@ -329,12 +333,12 @@ http {
 - server 定义上游服务器地址；
 - zone 定义共享内存，用于跨 worker 子进程；
 - keepalive 对上游服务启用长连接；
-- keepalive_requests 一个长连接最多请求 HTTP 的个数；
-- keepalive_timeout 空闲情形下，一个长连接的超时时长；
+- keepalive\_requests 一个长连接最多请求 HTTP 的个数；
+- keepalive\_timeout 空闲情形下，一个长连接的超时时长；
 - hash 哈希负载均衡算法；
-- ip_hash 依据 IP 进行哈希计算的负载均衡算法；
-- least_conn 最少连接数负载均衡算法
-- least_time 最短响应时间负载均衡算法；
+- ip\_hash 依据 IP 进行哈希计算的负载均衡算法；
+- least\_conn 最少连接数负载均衡算法
+- least\_time 最短响应时间负载均衡算法；
 - random 随机负载均衡算法；
 
 ```nginx
@@ -346,9 +350,9 @@ upstream server_example {
 parameters 可选值：
 
 - weight=number 权重值，默认为1；
-- max_conns=number 上游服务器的最大并发连接数；
-- fail_timeout=time 服务器不可用的判定时间；
-- max_fails=numer 服务器不可用的检查次数；
+- max\_conns=number 上游服务器的最大并发连接数；
+- fail\_timeout=time 服务器不可用的判定时间；
+- max\_fails=numer 服务器不可用的检查次数；
 - backup 备份服务器，仅当其他服务器都不可用时才会启用；
 - down 标记服务器长期不可用，离线维护；
 
@@ -677,10 +681,12 @@ server {
 
 ## 参考文章
 
-| 作者                              | 文章名称                                                     |
-| --------------------------------- | ------------------------------------------------------------ |
-| 民工哥                            | [2W 字总结 ！体系化带你全面认识 Nginx](https://segmentfault.com/a/1190000039873208) |
-| ningg                             | [Nginx 系列：Nginx 原理](http://ningg.top/nginx-series-principle/) |
-| yuezk 、几点人 、溪边九节         | [Nginx vs Apache（译）](https://www.oschina.net/translate/nginx-vs-apache) |
-| [dunwu](https://github.com/dunwu) | **[nginx-tutorial](https://github.com/dunwu/nginx-tutorial)** |
+
+| 作者                                | 文章名称                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| 民工哥                               | [2W 字总结 ！体系化带你全面认识 Nginx](https://segmentfault.com/a/1190000039873208)  |
+| ningg                             | [Nginx 系列：Nginx 原理](http://ningg.top/nginx-series-principle/)           |
+| yuezk 、几点人 、溪边九节                  | [Nginx vs Apache（译）](https://www.oschina.net/translate/nginx-vs-apache) |
+| [dunwu](https://github.com/dunwu) | [**nginx-tutorial**](https://github.com/dunwu/nginx-tutorial)           |
+
 

@@ -1,4 +1,5 @@
-> Create by **fall** on 2021-10-26<br/>
+> Create by **fall** on 2021-10-26  
+>
 > Recently revised in 2022-11-05
 
 # 组合式API
@@ -554,21 +555,23 @@ function nextTick(callback?:()=>void):Promise<void>
 
 下表包含如何在 Option API 和 setup() 内部调用生命周期钩子
 
+
 | **Option API**（选项式API） | **setup 中** （组合式API） |
-| --------------------------- | -------------------------- |
-| beforeCreate                | 不需要                     |
-| created                     | 不需要                     |
-| beforeMount                 | onBeforeMount              |
-| mounted                     | onMounted                  |
-| beforeUpdate                | onBeforeUpdate             |
-| updated                     | onUpdated                  |
-| beforeUnmount               | onBeforeUnmount            |
-| unmounted                   | onUnmounted                |
-| errorCaptured               | onErrorCaptured            |
-| renderTracked               | onRenderTracked            |
-| renderTriggered             | onRenderTriggered          |
-| activated                   | onActivated                |
-| deactivated                 | onDeactivated              |
+| ---------------------- | -------------------- |
+| beforeCreate           | 不需要                  |
+| created                | 不需要                  |
+| beforeMount            | onBeforeMount        |
+| mounted                | onMounted            |
+| beforeUpdate           | onBeforeUpdate       |
+| updated                | onUpdated            |
+| beforeUnmount          | onBeforeUnmount      |
+| unmounted              | onUnmounted          |
+| errorCaptured          | onErrorCaptured      |
+| renderTracked          | onRenderTracked      |
+| renderTriggered        | onRenderTriggered    |
+| activated              | onActivated          |
+| deactivated            | onDeactivated        |
+
 
 ## CSS 变量注入
 
@@ -648,13 +651,13 @@ prototype.name = 'Jerry'
 
 ## 参考文章
 
-| 作者      | 链接                                       |
-| --------- | ------------------------------------------ |
-| Jerry丶Hu | https://juejin.cn/post/7006108454028836895 |
-| SandySY   | https://juejin.cn/post/6940454764421316644 |
-| 官方文档  | https://vuejs.org/                         |
-|           |                                            |
-|           |                                            |
 
- 
+| 作者       | 链接                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------- |
+| Jerry丶Hu | [https://juejin.cn/post/7006108454028836895](https://juejin.cn/post/7006108454028836895) |
+| SandySY  | [https://juejin.cn/post/6940454764421316644](https://juejin.cn/post/6940454764421316644) |
+| 官方文档     | [https://vuejs.org/](https://vuejs.org/)                                                 |
+|          |                                                                                          |
+|          |                                                                                          |
+
 
